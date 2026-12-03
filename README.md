@@ -108,3 +108,9 @@ For important engineering or construction applications users should verify the m
 If you need a simple way to calculate water tank capacity or estimate water volume for different applications you can explore the free tools available on the Water Calculator website.
 
 Visit: https://watertankcapacitycalculator.blogspot.com/
+
+## Calculation Documentation
+
+Learn how water tank capacity is calculated using standard mathematical formulas.
+
+[Read Calculation Methods](CALCULATION-METHODS.md)
