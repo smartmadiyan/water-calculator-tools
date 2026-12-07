@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Tank Capacity Calculator – Volume in Liters &amp; Gallons</title>
+  <meta name="description" content="Calculate rectangular and cylindrical water tank capacity in liters, US gallons, and cubic meters. Check usable tank volume and recommended sizes by family size.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Water Tank Capacity Calculator – Volume in Liters &amp; Gallons">
+  <meta property="og:description" content="Free browser-based water tank capacity calculator for overhead tanks, concrete sumps, and storage drums with practical sizing tables.">
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #f0f9ff;
+      --border: #dbe7f0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .header-cta {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .header-cta:hover,
+    .header-cta:focus {
+      background-color: var(--accent-dark);
+    }
+
+    main {
+      max-width: 800px;
+      margin: 26px auto 48px;
+      padding: 0 16px;
+    }
+
+    article {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px 32px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      line-height: 1.35;
+      margin-top: 34px;
+      margin-bottom: 14px;
+      color: #0f172a;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.4;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--accent-dark);
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    /* Quick Calculator Card */
+    .calc-card {
+      background-color: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 22px;
+      margin: 24px 0 28px;
+    }
+
+    .calc-title {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .calc-btn {
+      margin-top: 16px;
+      width: 100%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .calc-btn:hover,
+    .calc-btn:focus {
+      background-color: var(--accent-dark);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .result-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .usable-note {
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background-color: #f1f5f9;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fafbfc;
+    }
+
+    .cta-box {
+      margin-top: 32px;
+      padding: 24px;
+      background-color: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+    }
+
+    .cta-box h2 {
+      margin-top: 0;
+      border-left: none;
+      padding-left: 0;
+      font-size: 1.3rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .cta-button:hover,
+    .cta-button:focus {
+      background-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    footer {
+      max-width: 800px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      article {
+        padding: 22px 18px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 1.55rem;
+      }
+
+      h2 {
+        font-size: 1.22rem;
+      }
+
+      .calc-grid,
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 18px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Water Tank Capacity Calculator",
+        "url": "https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online water tank capacity calculator to measure rectangular sumps and cylindrical overhead tanks in liters, US gallons, and cubic meters."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many liters are in 1 cubic foot of water?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One cubic foot holds 28.3168 liters of water, or roughly 7.48 US gallons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is usable water tank capacity lower than total capacity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The overflow pipe sits a few inches below the lid and the outlet pipe sits slightly above the tank floor to block sediment. As a result, usable volume is usually around 85% to 90% of the total tank volume."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size water tank is best for a family of four?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A household of four typically uses 550 to 750 liters of water per day. A 1,000-liter overhead tank gives enough daily storage plus a small safety buffer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html">Water Calculator Tools</a>
+      <a class="header-cta" href="https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html">Full Tank Calculator</a>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>Water Tank Capacity Calculator: How to Measure Your Tank Volume Accurately</h1>
+
+      <p>Buying or building a water storage tank by guesswork usually ends one of two ways. Either the tank runs dry before evening, or you pay extra for heavy masonry and slab reinforcement you did not actually need.</p>
+
+      <p>A quick <a href="https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html">water tank capacity calculator</a> removes that guesswork. Measure the inside dimensions of your tank, pick the shape, and you immediately know how many liters or gallons it holds.</p>
+
+      <section class="calc-card" aria-label="Quick Water Tank Capacity Estimator">
+        <h2 class="calc-title" style="border-left: none; padding-left: 0; margin-top: 0;">Quick Tank Volume Estimator</h2>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="shape">Tank Shape</label>
+            <select id="shape">
+              <option value="rect">Rectangular / Box Tank (Sump)</option>
+              <option value="cyl">Cylindrical / Round Tank</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unit">Measurement Unit</label>
+            <select id="unit">
+              <option value="ft">Feet (ft)</option>
+              <option value="m">Meters (m)</option>
+              <option value="in">Inches (in)</option>
+              <option value="cm">Centimeters (cm)</option>
+            </select>
+          </div>
+          <div class="field" id="length-wrap">
+            <label for="length">Inside Length</label>
+            <input type="number" id="length" value="6" min="0.1" step="any">
+          </div>
+          <div class="field" id="width-wrap">
+            <label for="width">Inside Width</label>
+            <input type="number" id="width" value="4" min="0.1" step="any">
+          </div>
+          <div class="field hidden" id="diameter-wrap">
+            <label for="diameter">Inside Diameter</label>
+            <input type="number" id="diameter" value="4" min="0.1" step="any">
+          </div>
+          <div class="field">
+            <label for="height">Water Depth / Height</label>
+            <input type="number" id="height" value="5" min="0.1" step="any">
+          </div>
+        </div>
+
+        <button type="button" class="calc-btn" id="calcBtn">Calculate Tank Capacity</button>
+
+        <div class="results-grid" aria-live="polite">
+          <div class="result-box">
+            <span class="result-label">Total Liters</span>
+            <span class="result-value" id="resLiters">3,398 L</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">US Gallons</span>
+            <span class="result-value" id="resGallons">898 gal</span>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Cubic Meters</span>
+            <span class="result-value" id="resCubic">3.40 m³</span>
+          </div>
+        </div>
+
+        <p class="usable-note" id="usableNote">Estimated usable capacity (~90%): <strong>3,058 Liters</strong>. Figures are estimates for planning purposes.</p>
+      </section>
+
+      <h2>Formulas to Calculate Water Tank Capacity</h2>
+
+      <p>Every tank calculation comes down to finding the internal geometric volume and converting it into liters. One cubic meter holds exactly 1,000 liters, and one cubic foot holds 28.3168 liters.</p>
+
+      <h3>Rectangular and Square Tanks</h3>
+
+      <p>Most underground concrete sumps and custom masonry tanks are rectangular. Multiply the inside length, width, and height together:</p>
+
+      <div class="formula-box">
+        Volume (Liters) = Length (m) × Width (m) × Height (m) × 1,000<br>
+        Volume (Liters) = Length (ft) × Width (ft) × Height (ft) × 28.3168
+      </div>
+
+      <p>For example, an underground sump measuring 6 ft long, 4 ft wide, and 5 ft deep equals 120 cubic feet. Multiply 120 by 28.3168, and you get roughly <strong>3,398 liters</strong>.</p>
+
+      <h3>Cylindrical Overhead Tanks</h3>
+
+      <p>Plastic rooftop tanks and circular wells use the cylinder volume formula. Measure the inside diameter across the widest point, divide by two to get the radius (r), and multiply by height:</p>
+
+      <div class="formula-box">
+        Volume (Liters) = 3.1416 × Radius² (m) × Height (m) × 1,000<br>
+        Volume (Liters) = 0.7854 × Diameter² (ft) × Height (ft) × 28.3168
+      </div>
+
+      <h2>Total Volume vs. Usable Water Capacity</h2>
+
+      <p>A tank never delivers 100% of its mathematical volume to your taps. Two plumbing details eat into the total space:</p>
+
+      <ul>
+        <li><strong>Overflow clearance:</strong> The float valve and overflow pipe sit 4 to 6 inches below the top lid so water does not spill over.</li>
+        <li><strong>Dead storage at the bottom:</strong> The outlet pipe is usually fitted 2 to 3 inches above the tank floor to keep sand and silt out of your household pipes.</li>
+      </ul>
+
+      <p>Because of those two gaps, a 1,000-liter overhead tank typically gives you <strong>850 to 900 liters of usable water</strong>. Always plan your household storage around usable volume rather than the label printed on the tank.</p>
+
+      <h2>Recommended Tank Size by Family Size</h2>
+
+      <p>Standard domestic water consumption averages around 135 to 150 liters per person per day for drinking, cooking, bathing, and laundry. Here is a practical sizing reference:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Household Size</th>
+              <th>Estimated Daily Usage</th>
+              <th>Suggested Tank Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1–2 People</strong></td>
+              <td>270 – 350 Liters</td>
+              <td>500 L Overhead Tank</td>
+            </tr>
+            <tr>
+              <td><strong>3–4 People</strong></td>
+              <td>540 – 750 Liters</td>
+              <td>1,000 L Overhead Tank</td>
+            </tr>
+            <tr>
+              <td><strong>5–6 People</strong></td>
+              <td>800 – 1,000 Liters</td>
+              <td>1,500 L Tank (or two 1,000 L tanks)</td>
+            </tr>
+            <tr>
+              <td><strong>7+ People</strong></td>
+              <td>1,100+ Liters</td>
+              <td>2,000 L Overhead + Underground Sump</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Common Measurement Mistakes to Avoid</h2>
+
+      <ul>
+        <li><strong>Measuring outside walls:</strong> Brick and concrete sump walls are often 6 to 9 inches thick. Measuring the outside edges can inflate your capacity estimate by 20% or more.</li>
+        <li><strong>Entering inches as decimals:</strong> Five feet and six inches is 5.5 feet, not 5.6 feet. If you have mixed measurements, convert everything into inches first.</li>
+        <li><strong>Ignoring roof weight limits:</strong> Every 1,000 liters of water weighs 1,000 kg (one metric ton), not counting the tank itself. Always place overhead tanks above load-bearing beams or columns.</li>
+      </ul>
+
+      <section class="cta-box">
+        <h2>Try the Complete Water Calculator Suite</h2>
+        <p>Need detailed breakdowns, unit conversions, or custom water planning tools? Use the full <a href="https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html">Water Tank Capacity Calculator</a> for instant, mobile-friendly calculations.</p>
+        <p>You can also check water volume conversions and daily household hydration tools on the main site to plan both storage and consumption in one place.</p>
+        <a class="cta-button" href="https://watertankcapacitycalculator.blogspot.com/p/water-tank-capacity-calculator.html">Open Water Tank Capacity Calculator</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>Disclaimer: All volume and usable-capacity figures are mathematical estimates for general planning. Actual storage depends on tank wall thickness, curved corners, and pipe placement.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var shapeEl = document.getElementById("shape");
+      var unitEl = document.getElementById("unit");
+      var lengthWrap = document.getElementById("length-wrap");
+      var widthWrap = document.getElementById("width-wrap");
+      var diameterWrap = document.getElementById("diameter-wrap");
+      var lengthEl = document.getElementById("length");
+      var widthEl = document.getElementById("width");
+      var diameterEl = document.getElementById("diameter");
+      var heightEl = document.getElementById("height");
+      var resLiters = document.getElementById("resLiters");
+      var resGallons = document.getElementById("resGallons");
+      var resCubic = document.getElementById("resCubic");
+      var usableNote = document.getElementById("usableNote");
+      var calcBtn = document.getElementById("calcBtn");
+
+      var toMeters = {
+        m: 1,
+        ft: 0.3048,
+        in: 0.0254,
+        cm: 0.01
+      };
+
+      function toggleShape() {
+        var isCyl = shapeEl.value === "cyl";
+        lengthWrap.classList.toggle("hidden", isCyl);
+        widthWrap.classList.toggle("hidden", isCyl);
+        diameterWrap.classList.toggle("hidden", !isCyl);
+        calculate();
+      }
+
+      function formatNumber(num, decimals) {
+        return num.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function calculate() {
+        var factor = toMeters[unitEl.value] || 1;
+        var h = parseFloat(heightEl.value) * factor;
+        var volM3 = 0;
+
+        if (shapeEl.value === "rect") {
+          var l = parseFloat(lengthEl.value) * factor;
+          var w = parseFloat(widthEl.value) * factor;
+          if (l > 0 && w > 0 && h > 0) {
+            volM3 = l * w * h;
+          }
+        } else {
+          var d = parseFloat(diameterEl.value) * factor;
+          if (d > 0 && h > 0) {
+            var r = d / 2;
+            volM3 = Math.PI * r * r * h;
+          }
+        }
+
+        var liters = volM3 * 1000;
+        var gallons = liters * 0.264172;
+        var usable = liters * 0.9;
+
+        resLiters.textContent = formatNumber(liters, 0) + " L";
+        resGallons.textContent = formatNumber(gallons, 0) + " gal";
+        resCubic.textContent = formatNumber(volM3, 2) + " m³";
+        usableNote.innerHTML = "Estimated usable capacity (~90%): <strong>" + formatNumber(usable, 0) + " Liters</strong>. Figures are estimates for planning purposes.";
+      }
+
+      shapeEl.addEventListener("change", toggleShape);
+      unitEl.addEventListener("change", calculate);
+      calcBtn.addEventListener("click", calculate);
+      [lengthEl, widthEl, diameterEl, heightEl].forEach(function (el) {
+        el.addEventListener("input", calculate);
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
